@@ -1,8 +1,8 @@
-Pinned build-tools bundles for **FreeBSD {{ release }}** — tarballs of FreeBSD `.pkg` files (with full dependency trees) so [daemonless/dbuild](https://github.com/daemonless/dbuild) can install CI tooling without reaching `pkg.FreeBSD.org` at build time.
+Pinned build-tools bundles for **FreeBSD {{ release }}** — tarballs of FreeBSD `.pkg` files (with full dependency trees) so [daemonless/workflows](https://github.com/daemonless/workflows) and [daemonless/dbuild](https://github.com/daemonless/dbuild) can install CI tooling without reaching `pkg.FreeBSD.org` at build time.
 
 ## Assets
 
-### `freebsd-{{ release }}-*.tar.gz` — base bundle
+### `freebsd-{{ release }}-*.tar.gz` — base bundle (`amd64`)
 
 Core build tooling:
 
@@ -12,7 +12,11 @@ Core build tooling:
 - **python3** + `devel/py-pyyaml`
 - **appjail** + **ocijail** (jail runtimes)
 
-### `freebsd-{{ release }}-screenshot-*.tar.gz` — screenshot add-on
+### `freebsd-{{ release }}-*-aarch64.tar.gz` — base bundle (`aarch64`)
+
+Same core build tooling cross-fetched for `aarch64` runners (no `aarch64` screenshot bundle, as Chromium is not built for `aarch64`).
+
+### `freebsd-{{ release }}-screenshot-*.tar.gz` — screenshot add-on (`amd64`)
 
 Extra packages for CIT `mode: screenshot`:
 
